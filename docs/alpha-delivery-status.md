@@ -1,17 +1,17 @@
 # Alpha 交付状态
 
-2026-11-13；本页是**当前进展的唯一权威入口**，集中维护合入/候选状态、执行授权与交付门禁；[技术路线](technical-roadmap.md) 保留历史分析、依赖和验收合同，不维护另一份当前候选清单。本页不替代私有执行计划、决策文件或独立审查。
+本页集中维护当前交付范围、合入与候选状态、执行授权及发布门禁。[技术路线](technical-roadmap.md) 维护各里程碑的依赖与验收合同。
 
-- **授权与当前范围**：历史上已落实 M3a 停止，随后恢复 M4B；`2026-11-14T08:47:27.432Z` 的 M4B-only 范围现已被用户 `2026-11-14T09:19:27.259Z` 的明确指令覆盖：**持续推进全部 33 个工作块直到完成**，问题记录后继续可独立工作。M4B 沿用保留实现，不重写；后续 M5A/M5B/M5C、M6A/M6B、M7 连续推进。实现仍在隔离分支交付，须通过独立审查、最终候选门禁、远端 CI 与受保护主线合并；外部受阻或未验证项目不得计为完成。
+- **首个 Alpha 范围**：交付 Rust GUI 框架技术预览。以 M5A/M5B 离线知识工作台作为参考应用，验证公开 API 的组合和真实桌面流程。M5C 真实模型接入及 M5D 服务故障、取消与恢复移到后续应用里程碑，独立验收。框架后台消息、UI 唤醒、取消与卸载回归沿用 M1C 的本地验证。
+- **执行授权**：历史上用户于 `2026-11-14T09:19:27.259Z` 授权连续推进原计划的 33 个工作块。首个 Alpha 按上述新范围继续推进。隔离分支、独立审查、最终候选门禁、远端 CI 和受保护主线合并适用于本轮交付。
 - **已合入基线**：M1a/M1b/M1c（PR #6/#7/#8）、M2a（PR #9）、M2b 初始纵向视口（PR #10）、M3A 逻辑编辑模型（PR #11）、M3B 单行 TextInput / FB-2（PR #12）、M3C 原生 IME / reproducibility FB-3（PR #13）及 **M4A 有限视觉基础（PR #14）**；基线 `a92390b38d006fa82caa9b2aff37ee65a72939f0`，205 unit + 6 doc、12 examples。合同见 [文字模型](text-edit-model.md)、[单行输入](text-input.md)、[原生 IME](native-ime.md)、[视觉原语](visual-primitives.md)。M3C 正式资格仅限下述 Fcitx5 tuple，不代表通用 IME 或跨平台资格。
 - **M3C 资格范围**：**Ubuntu 26.04.1 amd64 + winit 0.30.13/XIM + Fcitx5 5.1.19-1 + Pinyin 5.1.12-1/libime 1.1.14-1 + classic UI**；tracked-only clean archive 的 `c1`/`c2`、真实 XTEST 1.0× / 1.5× 各 **14/14**，含系统候选在嵌套滚动、同窗移动与重排后无额外击键跟随，外部 clipboard reader 各 2/2。**IBus 1.5.34~rc2-1/libpinyin 仍各 11/14，三项候选跟随失败未修复**；Wayland 实验性、未获本轮资格。本次视觉块保留此运行时，不重复宣称新引擎资格。
-- **后续已合入**：M4B 主题/控件（PR #15）、M5A 知识文档（PR #16）、M5B 离线工作台（PR #17）；当前主线 `e7152d08ef4a250847d124947f78fe53c5320e60`，230 library tests + 12 example tests + 6 doctests；M5B 合并后真实离线 GUI 17/17 复验。合同见 [主题与控件](themes-controls.md)、[知识文档](knowledge-document.md)、[离线工作台](offline-workbench.md)。不代表 OS 无障碍或网络资格。
-- **M6A 已合入**：PR #18，主线 `659e062`，有限性能/资源测量及校准边界见 [性能资格](performance-qualification.md)；独立复审与合并后 test/build 已通过，不宣称 GPU/present 性能。
-- **当前候选**：M6B 真实 AccessKit/Linux AT-SPI 桥接，嵌套 Weston/Xwayland 真实座席及 NVIDIA GL/Vulkan 硬件路径 16/16，最新四门禁通过；范围与复验见 [Linux 无障碍](linux-accessibility.md)。仍须独立复审、受保护 PR/CI 与主线复验。M5C 仍为独立候选，内部离线修复继续。
-- **后续未完成**：M5C 真实请求成功/持久恢复证据、内部复审缺陷，M6B 最终合并及 M7 许可/打包/最终门禁。M5C 唯一授权合成请求已触发，但验证器半行日志竞争中断，未取得最终服务结果；一次性锁保留，绝不隐式重试。禁止重发请求，不读取凭据；不能把可离线修复的内部缺陷计为外部阻塞。M5C 未通过前禁止 release。
-- **已确认决策**：用户委托后由协调者选择 **MIT OR Apache-2.0**、**Linux X11 优先资格 / Wayland 实验性**；平台资格仍需对应实测，实际许可文件留 M7 打包块落地，尚不宣称已实施。首接服务仅 **DeepSeek Flash**（路线已登记官方 `https://api.deepseek.com`、OpenAI chat 格式与 `deepseek-flash`）；这是接入方向，不是可用性验证。以上委托及确认由本次 FB-1 任务回填，主题沿用既定方向，无新增产品范围。
-- **凭据与验证边界**：仅 M5C worker 读取指定私有 `.env`，key 不进入聊天、argv、日志或 Git；仅固定非私密合成文本送往已确认服务。M6A 不读取任何凭据、不联网调用模型、不改全局设置或输入法。唯一一次请求已耗用但未获得成功/失败结论，不伪称网络验收通过。
-- **发布条件**：用户已授权仅在**全部强制门禁通过后发布 GitHub Alpha prerelease**，不是提前放行、正式版或 crates.io 发布授权；本次 FB-1 任务回填该条件，不宣称任何发布已经执行。
+- **后续已合入**：M4B 主题/控件（PR #15）、M5A 知识文档（PR #16）、M5B 离线工作台（PR #17）。M5B 合并后真实离线 GUI 17/17 复验。合同见 [主题与控件](themes-controls.md)、[知识文档](knowledge-document.md)、[离线工作台](offline-workbench.md)。
+- **M6A 已合入**：PR #18，主线 `659e062`。已有 CPU 性能、资源耐久和回归预算证据。发布候选的输入到呈现、GPU 与完整平台矩阵仍需逐项对照 M6 合同。见 [性能资格](performance-qualification.md)。
+- **M6B 已合入**：PR #19，主线 `728a6b3`。AccessKit/Linux AT-SPI 在嵌套 Weston/Xwayland 的真实座席与 NVIDIA GL/Vulkan 路径通过 16/16。证据仅覆盖记录的 Linux 环境和操作。见 [Linux 无障碍](linux-accessibility.md)。
+- **M7 待验收**：项目许可证已选 **MIT OR Apache-2.0**，首个支持声明以 **Linux X11 优先 / 原生 Wayland 实验性** 为边界。内部打包候选已有源码包、Linux 二进制及启动/退出记录；项目许可文件、可分发产物及其第三方许可材料、候选验证和受保护主线集成仍需落实。公开包的分发范围须与许可材料和平台证据对应。
+- **后续应用里程碑**：M5C 保留 DeepSeek Flash（OpenAI chat 格式）为首接方向，真实请求结果和持久恢复尚无证据。此前授权的一次合成请求已触发，验证器中断后未取得最终服务结果。保留一次性锁，任何新真实请求须另获明确授权；其凭据和发送边界沿用工作台合同。
+- **发布条件**：全部首个框架 Alpha 强制门禁通过后，按已授权范围发布 GitHub Alpha prerelease。以 [技术路线 M7](technical-roadmap.md#m7--技术预览-alpha-候选与发布门禁) 核对框架、离线参考应用、候选平台证据、Rust checks、打包及许可材料。
 
 ## M4B 验证入口
 

@@ -8,6 +8,8 @@
 
 提供可复用的 `Application` 库入口，业务界面位于 `examples/`。taffy、cosmic-text / glyphon、wgpu / winit 负责布局、文字、自绘与窗口事件；当前不是完整控件库。进展、候选、连续推进授权与发布门禁统一见 [Alpha 交付状态](docs/alpha-delivery-status.md)，不在首页维护另一份候选清单。
 
+首个 Alpha 交付 Rust GUI 框架及可运行示例。[离线知识工作台](docs/offline-workbench.md)通过公开 API 串起剪贴板、树图、键盘交互与本地保存恢复。真实模型整理排入后续应用里程碑。
+
 ## 运行与验证
 
 使用稳定版 Rust（开发环境为 1.99.1）。Ubuntu / Debian 依赖：
